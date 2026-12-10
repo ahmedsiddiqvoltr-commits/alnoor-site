@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>النور — منصة اللغة العربية للأستاذ صديق هلال</title>
+  <!-- تحميل خطوط عربية أصيلة وعصرية (Amiri & Cairo) من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          },
+          colors: {
+            beigeBg: '#F5EFE6',
+            beigeLight: '#FAF6F0',
+            beigeCard: '#E6D8C3',
+            beigeCardHover: '#DDD0BC',
+            espresso: '#3E2723',
+            espressoMuted: '#6D4C41',
+            brownWarm: '#8D6E63',
+            goldAccent: '#B8860B',
+            goldDark: '#966D08',
+            borderWarm: '#D7C7B2',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* تنسيقات الهوية البيج الدافئة والخطوط العربية الكلاسيكية */
+    body {
+      background-color: #F5EFE6;
+      color: #3E2723;
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+    .font-amiri {
+      font-family: 'Amiri', serif;
+    }
+    .modal-backdrop {
+      background-color: rgba(62, 39, 35, 0.55);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-beigeBg text-espresso antialiased selection:bg-goldAccent selection:text-white">
+
+  <!-- شريط الإعلانات والتنبيهات المباشر للطلاب (قابل للتعديل من المشرف) -->
+  <div id="announcementBanner" class="w-full bg-espresso text-beigeLight text-center py-2.5 px-4 text-xs sm:text-sm font-bold border-b border-goldAccent/40">
+    <span id="announcementText">مرحباً بكم في منصة النور للغة العربية — باب الحجز والمراجعة مفتوح الآن لجميع المراحل الدراسية.</span>
+  </div>
+
+  <!-- الشريط العلوي: اسم المنصة "النور" بدون كلمة أكاديمية + زر دخول المشرف الحصري -->
+  <header class="w-full border-b border-borderWarm bg-beigeLight/95 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <!-- شعار واسم المنصة -->
+      <a href="#top" class="flex items-center gap-3 group rounded-xl p-1 focus:outline-none">
+        <span class="w-11 h-11 rounded-2xl bg-espresso text-goldAccent border-2 border-goldAccent flex items-center justify-center font-amiri font-bold text-2xl shadow-sm group-hover:bg-goldAccent group-hover:text-white transition">
+          ن
+        </span>
+        <div>
+          <span class="block text-2xl sm:text-3xl font-amiri font-bold tracking-tight text-espresso leading-none">
+            النور
+          </span>
+          <span class="block text-xs font-bold text-espressoMuted mt-0.5">
+            أ. صديق هلال — لغة الضاد
+          </span>
+        </div>
+      </a>
+
+      <!-- أزرار التنقل السريع ودخول المشرف -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <nav class="hidden md:flex items-center gap-5 text-sm font-bold text-espressoMuted">
+          <a href="#lessonsSection" class="hover:text-espresso transition">الدروس والشروحات</a>
+          <a href="#locationSection" class="hover:text-espresso transition">المقر والتواصل</a>
+        </nav>
+
+        <div id="authHeaderActions" class="flex items-center gap-2">
+          <button
+            id="openLoginBtn"
+            type="button"
+            class="px-4 sm:px-5 py-2.5 rounded-xl bg-espresso hover:bg-espressoMuted text-beigeLight border border-goldAccent/50 font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-goldAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>دخول المشرف</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main id="top" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+    <!-- قسم التعريف والوصف الرئيسي -->
+    <section class="rounded-3xl bg-beigeLight border border-borderWarm p-6 sm:p-10 shadow-sm relative overflow-hidden">
+      <div class="max-w-3xl space-y-5 relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-beigeCard border border-borderWarm text-espresso text-xs sm:text-sm font-extrabold">
+          <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+          <span>إشراف الأستاذ / صديق هلال</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-amiri font-bold text-espresso leading-tight">
+          النور لتعليم اللغة العربية وآدابها
+        </h1>
+
+        <p id="siteDescriptionDisplay" class="text-base sm:text-xl font-semibold text-espressoMuted leading-relaxed">
+          منصة <span class="text-espresso font-extrabold">النور</span> بإشراف الأستاذ <span class="text-espresso font-extrabold">صديق هلال</span>؛ صرحٌ تعليميٌّ متكاملٌ لتأسيس الطلاب في علوم اللغة العربية: النحو، والإملاء، والبلاغة، والنصوص، بأسلوبٍ رصينٍ يجمع بين أصالة البيان وسهولة الفهم والتطبيق العملي.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a
+            href="#lessonsSection"
+            class="px-6 py-3 rounded-xl bg-goldAccent hover:bg-goldDark text-white font-bold text-sm sm:text-base shadow-sm transition"
+          >
+            تصفح الدروس والشروحات
+          </a>
+          <a
+            href="#locationSection"
+            class="px-5 py-3 rounded-xl bg-beigeCard hover:bg-beigeCardHover text-espresso border border-borderWarm font-bold text-sm sm:text-base transition"
+          >
+            عنوان المقر ومواعيد الحضور
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- لوحة تحكم المشرف الحصرية (تظهر فقط للأستاذ المشرف بعد تسجيل الدخول) -->
+    <!-- ===================================================================== -->
+    <section id="adminPanel" class="hidden rounded-3xl bg-beigeLight border-2 border-goldAccent p-6 sm:p-8 shadow-md space-y-8">
+      <!-- رأس لوحة التحكم -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-borderWarm pb-5">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-white bg-goldAccent px-3.5 py-1 rounded-full">
+            <span>صلاحية المشرف مفعّلة</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-amiri font-bold text-espresso mt-2">
+            لوحة تحكم المشرف — إدارة منصة النور
+          </h2>
+          <p id="loggedInUserLabel" class="text-sm text-espressoMuted mt-1 font-semibold"></p>
+        </div>
+        <button
+          id="logoutBtn"
+          type="button"
+          class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-beigeCard hover:bg-red-100 text-espresso hover:text-red-800 border border-borderWarm font-bold text-sm transition cursor-pointer"
+        >
+          تسجيل الخروج
+        </button>
+      </div>
+
+      <!-- تبويبات لوحة التحكم: 1. إضافة/تعديل درس  |  2. إعدادات الموقع والإعلانات والعنوان -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- العمود الأيمن: إضافة أو تعديل درس -->
+        <div class="lg:col-span-7 bg-beigeBg p-5 sm:p-6 rounded-2xl border border-borderWarm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="lessonFormHeading" class="text-xl font-extrabold text-espresso">إضافة درس جديد للطلاب</h3>
+            <button
+              id="cancelEditLessonBtn"
+              type="button"
+              class="hidden text-xs font-bold px-3 py-1.5 rounded-lg bg-beigeCard text-espresso hover:bg-beigeCardHover cursor-pointer"
+            >
+              إلغاء التعديل
+            </button>
+          </div>
+
+          <form id="lessonForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="hidden" id="editingLessonId" value="" />
+
+            <div class="sm:col-span-2">
+              <label for="lessonTitle" class="block text-sm font-bold text-espresso mb-1">عنوان الدرس</label>
+              <input
+                id="lessonTitle"
+                type="text"
+                required
+                placeholder="مثال: إعراب الفعل المضارع (الرفع والنصب والجزم)"
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso placeholder:text-brownWarm/60 focus:outline-none focus:border-goldAccent"
+              />
+            </div>
+
+            <div>
+              <label for="lessonCategory" class="block text-sm font-bold text-espresso mb-1">الفرع (القسم)</label>
+              <select
+                id="lessonCategory"
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso focus:outline-none focus:border-goldAccent"
+              >
+                <option value="نحو">نحو</option>
+                <option value="بلاغة">بلاغة</option>
+                <option value="إملاء">إملاء</option>
+                <option value="نصوص">نصوص</option>
+                <option value="مراجعات">مراجعات ومصادر</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="lessonGrade" class="block text-sm font-bold text-espresso mb-1">المرحلة الدراسية</label>
+              <input
+                id="lessonGrade"
+                type="text"
+                required
+                placeholder="مثال: المرحلة الثانوية / الإعدادية"
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso placeholder:text-brownWarm/60 focus:outline-none focus:border-goldAccent"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="lessonSummary" class="block text-sm font-bold text-espresso mb-1">الشرح المختصر والقاعدة الأساسية</label>
+              <textarea
+                id="lessonSummary"
+                rows="3"
+                required
+                placeholder="اكتب شرحاً وافياً ومبسطاً للقاعدة أو ملخص الدرس ليظهر للطلاب..."
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso placeholder:text-brownWarm/60 focus:outline-none focus:border-goldAccent"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="lessonLink" class="block text-sm font-bold text-espresso mb-1">رابط فيديو الشرح أو ملف المذكرة (اختياري)</label>
+              <input
+                id="lessonLink"
+                type="url"
+                placeholder="https://..."
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso placeholder:text-brownWarm/60 focus:outline-none focus:border-goldAccent text-left"
+                dir="ltr"
+              />
+            </div>
+
+            <div class="sm:col-span-2 flex justify-end pt-1">
+              <button
+                id="saveLessonBtn"
+                type="submit"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-goldAccent hover:bg-goldDark text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
+              >
+                نشر الدرس للجميع
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- العمود الأيسر: تعديل بيانات الموقع والإعلانات والعنوان -->
+        <div class="lg:col-span-5 bg-beigeBg p-5 sm:p-6 rounded-2xl border border-borderWarm space-y-4">
+          <h3 class="text-xl font-extrabold text-espresso">إعدادات المنصة والإعلانات</h3>
+          <form id="siteSettingsForm" class="space-y-4">
+            <div>
+              <label for="inputAnnouncement" class="block text-sm font-bold text-espresso mb-1">شريط التنبيه العلوي للطلاب</label>
+              <input
+                id="inputAnnouncement"
+                type="text"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso text-sm focus:outline-none focus:border-goldAccent"
+              />
+            </div>
+
+            <div>
+              <label for="inputSiteDescription" class="block text-sm font-bold text-espresso mb-1">الوصف التعريفي للمنصة</label>
+              <textarea
+                id="inputSiteDescription"
+                rows="3"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso text-sm focus:outline-none focus:border-goldAccent"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="inputAddress" class="block text-sm font-bold text-espresso mb-1">عنوان المقر</label>
+              <input
+                id="inputAddress"
+                type="text"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso text-sm focus:outline-none focus:border-goldAccent"
+              />
+            </div>
+
+            <div>
+              <label for="inputContactNote" class="block text-sm font-bold text-espresso mb-1">ملاحظات الحجز والتواصل</label>
+              <input
+                id="inputContactNote"
+                type="text"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso text-sm focus:outline-none focus:border-goldAccent"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-2.5 rounded-xl bg-espresso hover:bg-espressoMuted text-beigeLight font-bold text-sm transition cursor-pointer"
+            >
+              حفظ وتحديث بيانات الموقع
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- رسالة حالة العمليات داخل لوحة التحكم -->
+      <div id="adminStatusToast" class="hidden text-sm font-bold px-4 py-3 rounded-xl"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- قسم الدروس والمصادر التعليمية (مرئي لجميع الطلاب والزوار)            -->
+    <!-- ===================================================================== -->
+    <section id="lessonsSection" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-borderWarm pb-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-amiri font-bold text-espresso">الدروس والشروحات التعليمية</h2>
+          <p class="text-sm sm:text-base text-espressoMuted mt-1">محتوى منظم في النحو والبلاغة والإملاء والنصوص بإشراف أ. صديق هلال.</p>
+        </div>
+
+        <!-- فلاتر الفروع -->
+        <div id="categoryFilters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="الكل" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-espresso text-beigeLight transition cursor-pointer">الكل</button>
+          <button type="button" data-filter="نحو" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-beigeLight hover:bg-beigeCard text-espresso border border-borderWarm transition cursor-pointer">نحو</button>
+          <button type="button" data-filter="بلاغة" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-beigeLight hover:bg-beigeCard text-espresso border border-borderWarm transition cursor-pointer">بلاغة</button>
+          <button type="button" data-filter="إملاء" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-beigeLight hover:bg-beigeCard text-espresso border border-borderWarm transition cursor-pointer">إملاء</button>
+          <button type="button" data-filter="نصوص" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-beigeLight hover:bg-beigeCard text-espresso border border-borderWarm transition cursor-pointer">نصوص</button>
+          <button type="button" data-filter="مراجعات" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-beigeLight hover:bg-beigeCard text-espresso border border-borderWarm transition cursor-pointer">مراجعات</button>
+        </div>
+      </div>
+
+      <!-- مؤشر التحميل -->
+      <div id="lessonsLoader" class="text-center py-8 text-espressoMuted font-bold text-sm">
+        جاري تحميل الدروس...
+      </div>
+
+      <!-- شبكة البطاقات التعليمية -->
+      <div id="lessonsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- تُعرض البطاقات هنا مباشرة من قاعدة البيانات السحابية -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- قسم المقر والعنوان والتواصل                                           -->
+    <!-- ===================================================================== -->
+    <section id="locationSection" class="rounded-3xl bg-beigeCard/70 border border-borderWarm p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <span class="inline-block text-xs font-extrabold text-goldDark uppercase tracking-wide">مقر الحضور والاستعلام</span>
+        <h2 class="text-2xl font-amiri font-bold text-espresso">أستاذ صديق هلال — منصة النور</h2>
+        <p class="text-base sm:text-lg font-bold text-espresso flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-goldAccent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span id="addressDisplay">كفر الدوار، شارع إسماعيل شحاتة، أمام المدارس</span>
+        </p>
+        <p id="contactNoteDisplay" class="text-sm text-espressoMuted font-semibold">
+          الحضور والاستعلام يومياً بالمقر — مرحباً بجميع أبنائنا الطلاب.
+        </p>
+      </div>
+
+      <div class="bg-beigeLight px-5 py-4 rounded-2xl border border-borderWarm text-sm font-bold text-espresso space-y-1 shrink-0 w-full md:w-auto">
+        <div class="text-goldDark">فروع التدريس:</div>
+        <div>النحو • البلاغة • الإملاء • النصوص</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل نظيف خالٍ من أي إعلانات -->
+  <footer class="w-full border-t border-borderWarm bg-beigeLight mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-espressoMuted">
+      <div class="font-bold text-espresso">
+        النور — لتعليم اللغة العربية بإشراف أ. صديق هلال
+      </div>
+      <div>
+        كفر الدوار، شارع إسماعيل شحاتة، أمام المدارس
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- نافذة تسجيل دخول المشرف الحصرية                                       -->
+  <!-- ===================================================================== -->
+  <div
+    id="loginModal"
+    class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="loginModalTitle"
+  >
+    <div class="w-full max-w-md rounded-3xl bg-beigeLight border-2 border-borderWarm p-6 sm:p-8 shadow-2xl space-y-5 relative">
+      <div class="flex items-center justify-between border-b border-borderWarm pb-3">
+        <div>
+          <h2 id="loginModalTitle" class="text-2xl font-amiri font-bold text-espresso">دخول المشرف</h2>
+          <p class="text-xs sm:text-sm text-espressoMuted mt-0.5">مخصص للأستاذ المشرف لإدارة الدروس ومحتوى المنصة.</p>
+        </div>
+        <button
+          id="closeLoginBtn"
+          type="button"
+          aria-label="إغلاق"
+          class="w-9 h-9 rounded-xl bg-beigeCard hover:bg-beigeCardHover text-espresso font-bold flex items-center justify-center transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- توضيح حالة إعداد المشرف لأول مرة -->
+      <div id="adminSetupNotice" class="hidden rounded-2xl bg-beigeCard/80 border border-goldAccent/50 p-3.5 text-xs text-espresso leading-relaxed font-semibold">
+        لم يتم تعيين حساب المشرف الرئيسي بعد. قم بإدخال بريدك الإلكتروني وكلمة المرور الآن لتسجيلك كـ <strong>المشرف الوحيد</strong> للمنصة.
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="adminEmail" class="block text-sm font-bold text-espresso mb-1">البريد الإلكتروني للمشرف</label>
+          <input
+            id="adminEmail"
+            type="email"
+            required
+            placeholder="admin@alnoor.com"
+            dir="ltr"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso text-left placeholder:text-brownWarm/50 focus:outline-none focus:border-goldAccent"
+          />
+        </div>
+
+        <div>
+          <label for="adminPassword" class="block text-sm font-bold text-espresso mb-1">كلمة المرور</label>
+          <input
+            id="adminPassword"
+            type="password"
+            required
+            minlength="6"
+            placeholder="••••••••"
+            dir="ltr"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderWarm text-espresso text-left placeholder:text-brownWarm/50 focus:outline-none focus:border-goldAccent"
+          />
+        </div>
+
+        <!-- رسالة تنبيه داخلية بدلاً من alert() -->
+        <div id="loginFeedback" class="hidden text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl"></div>
+
+        <button
+          id="submitLoginBtn"
+          type="submit"
+          class="w-full py-3 rounded-xl bg-espresso hover:bg-espressoMuted text-beigeLight border border-goldAccent/50 font-bold text-base shadow-sm transition cursor-pointer"
+        >
+          تسجيل الدخول كمشرف
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ربط Firebase Auth و Firestore لحفظ الدروس وصلاحيات المشرف الحصرية    -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // تهيئة إعدادات البيئة السحابية
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'alnoor-arabic-platform';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : null;
+
+    let app = null;
+    let auth = null;
+    let db = null;
+
+    // حالة التطبيق
+    const state = {
+      currentUser: null,
+      isAdmin: false,
+      adminConfig: null, // { adminUid, adminEmail }
+      activeCategory: 'الكل',
+      lessons: [],
+      siteSettings: {
+        announcement: 'مرحباً بكم في منصة النور للغة العربية — باب الحجز والمراجعة مفتوح الآن لجميع المراحل الدراسية.',
+        description: 'منصة النور بإشراف الأستاذ صديق هلال؛ صرحٌ تعليميٌّ متكاملٌ لتأسيس الطلاب في علوم اللغة العربية: النحو، والإملاء، والبلاغة، والنصوص، بأسلوبٍ رصينٍ يجمع بين أصالة البيان وسهولة الفهم والتطبيق العملي.',
+        address: 'كفر الدوار، شارع إسماعيل شحاتة، أمام المدارس',
+        contactNote: 'الحضور والاستعلام يومياً بالمقر — مرحباً بجميع أبنائنا الطلاب.'
+      }
+    };
+
+    // مراجع عناصر الواجهة
+    const loginModal = document.getElementById('loginModal');
+    const closeLoginBtn = document.getElementById('closeLoginBtn');
+    const loginForm = document.getElementById('loginForm');
+    const adminEmailInput = document.getElementById('adminEmail');
+    const adminPasswordInput = document.getElementById('adminPassword');
+    const loginFeedback = document.getElementById('loginFeedback');
+    const adminSetupNotice = document.getElementById('adminSetupNotice');
+    const submitLoginBtn = document.getElementById('submitLoginBtn');
+    const authHeaderActions = document.getElementById('authHeaderActions');
+    const adminPanel = document.getElementById('adminPanel');
+    const loggedInUserLabel = document.getElementById('loggedInUserLabel');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const lessonForm = document.getElementById('lessonForm');
+    const lessonFormHeading = document.getElementById('lessonFormHeading');
+    const editingLessonIdInput = document.getElementById('editingLessonId');
+    const cancelEditLessonBtn = document.getElementById('cancelEditLessonBtn');
+    const saveLessonBtn = document.getElementById('saveLessonBtn');
+    const siteSettingsForm = document.getElementById('siteSettingsForm');
+    const adminStatusToast = document.getElementById('adminStatusToast');
+    const lessonsGrid = document.getElementById('lessonsGrid');
+    const lessonsLoader = document.getElementById('lessonsLoader');
+    const categoryFilters = document.getElementById('categoryFilters');
+
+    // مسارات Firestore العامة وفق القواعد الصارمة
+    function getPublicDocRef(collectionName, docId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', collectionName, docId);
+    }
+    function getPublicCollectionRef(collectionName) {
+      return collection(db, 'artifacts', appId, 'public', 'data', collectionName);
+    }
+
+    // دروس ابتدائية نموذجية تظهر تلقائياً إذا كانت قاعدة البيانات فارغة لأول مرة
+    const defaultSeedLessons = [
+      {
+        title: 'أقسام الكلام وعلامات الاسم والفعل',
+        category: 'نحو',
+        grade: 'تأسيس عام — الإعدادية والثانوية',
+        summary: 'مدخل تأسيسي لفهم بنية الجملة العربية والتمييز الدقيق بين الاسم والفعل والحرف بعلامات واضحة.',
+        link: '',
+        createdAt: 1700000001000
+      },
+      {
+        title: 'التشبيه أركانه وأنواعه وسر جماله',
+        category: 'بلاغة',
+        grade: 'المرحلة الثانوية',
+        summary: 'شرح مبسط للتشبيه المفرد والمركب (المفصل، المجمل، البليغ، التمثيلي، الضمني) مع تطبيقات بلاغية.',
+        link: '',
+        createdAt: 1700000002000
+      },
+      {
+        title: 'همزة الوصل وهمزة القطع ومواضعهما',
+        category: 'إملاء',
+        grade: 'جميع المراحل الدراسية',
+        summary: 'قاعدة حاسمة للتفريق بين همزة الوصل وهمزة القطع في الأسماء والأفعال والحروف والمصادر.',
+        link: '',
+        createdAt: 1700000003000
+      },
+      {
+        title: 'منهجية تذوق النصوص الأدبية وتحليلها',
+        category: 'نصوص',
+        grade: 'المرحلة الثانوية',
+        summary: 'كيف تستخرج الفكرة الرئيسة والصور الخيالية والمحسنات البديعية وتجيب عن أسئلة الفهم بدقة.',
+        link: '',
+        createdAt: 1700000004000
+      }
+    ];
+
+    /**
+     * تأمين النصوص ضد XSS
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * عرض تنبيه داخل نافذة تسجيل الدخول
+     */
+    function showLoginFeedback(msg, isError = false) {
+      loginFeedback.textContent = msg;
+      loginFeedback.classList.remove('hidden');
+      loginFeedback.className = isError
+        ? 'text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl bg-red-100 text-red-800 border border-red-200'
+        : 'text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200';
+    }
+
+    /**
+     * عرض رسالة تأكيد داخل لوحة تحكم المشرف
+     */
+    function showAdminToast(msg, isError = false) {
+      adminStatusToast.textContent = msg;
+      adminStatusToast.classList.remove('hidden');
+      adminStatusToast.className = isError
+        ? 'text-sm font-bold px-4 py-3 rounded-xl bg-red-100 text-red-800 border border-red-200'
+        : 'text-sm font-bold px-4 py-3 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200';
+      setTimeout(() => {
+        adminStatusToast.classList.add('hidden');
+      }, 4000);
+    }
+
+    /**
+     * فتح وإغلاق نافذة تسجيل دخول المشرف
+     */
+    function openLoginModal() {
+      loginFeedback.classList.add('hidden');
+      loginFeedback.textContent = '';
+
+      if (!state.adminConfig) {
+        adminSetupNotice.classList.remove('hidden');
+        submitLoginBtn.textContent = 'تعيين حساب المشرف والدخول';
+      } else {
+        adminSetupNotice.classList.add('hidden');
+        submitLoginBtn.textContent = 'تسجيل الدخول كمشرف';
+      }
+
+      loginModal.classList.remove('hidden');
+      adminEmailInput.focus();
+    }
+
+    function closeLoginModal() {
+      loginModal.classList.add('hidden');
+      loginForm.reset();
+    }
+
+    /**
+     * التحقق من صلاحية المشرف الحصرية وتحديث الواجهة
+     */
+    function evaluateAdminPermissions() {
+      const user = state.currentUser;
+      if (user && !user.isAnonymous && state.adminConfig) {
+        const matchesUid = state.adminConfig.adminUid === user.uid;
+        const matchesEmail = state.adminConfig.adminEmail &&
+          user.email &&
+          state.adminConfig.adminEmail.toLowerCase() === user.email.toLowerCase();
+        state.isAdmin = Boolean(matchesUid || matchesEmail);
+      } else {
+        state.isAdmin = false;
+      }
+
+      renderAuthUI();
+      renderLessons();
+    }
+
+    /**
+     * تحديث أزرار الرأس ولوحة تحكم المشرف بناءً على الصلاحية
+     */
+    function renderAuthUI() {
+      if (state.isAdmin && state.currentUser) {
+        authHeaderActions.innerHTML = `
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-extrabold text-espresso bg-beigeCard px-3.5 py-2 rounded-xl border border-goldAccent/50">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span>المشرف: ${escapeHtml(state.currentUser.email || 'أ. صديق هلال')}</span>
+          </span>
+          <button
+            id="headerLogoutBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-beigeCard hover:bg-red-100 text-espresso hover:text-red-800 border border-borderWarm font-bold text-xs sm:text-sm transition cursor-pointer"
+          >
+            خروج
+          </button>
+        `;
+        const headerLogoutBtn = document.getElementById('headerLogoutBtn');
+        if (headerLogoutBtn) {
+          headerLogoutBtn.addEventListener('click', handleAdminLogout);
+        }
+
+        adminPanel.classList.remove('hidden');
+        loggedInUserLabel.textContent = `مسجل الدخول بحساب المشرف الحصري: ${state.currentUser.email || ''}`;
+        syncSettingsInputs();
+      } else {
+        authHeaderActions.innerHTML = `
+          <button
+            id="openLoginBtn"
+            type="button"
+            class="px-4 sm:px-5 py-2.5 rounded-xl bg-espresso hover:bg-espressoMuted text-beigeLight border border-goldAccent/50 font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-goldAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>دخول المشرف</span>
+          </button>
+        `;
+        const freshLoginBtn = document.getElementById('openLoginBtn');
+        if (freshLoginBtn) {
+          freshLoginBtn.addEventListener('click', openLoginModal);
+        }
+
+        adminPanel.classList.add('hidden');
+      }
+    }
+
+    /**
+     * تحديث النصوص المعروضة في الصفحة من إعدادات الموقع
+     */
+    function renderSiteSettings() {
+      document.getElementById('announcementText').textContent = state.siteSettings.announcement;
+      document.getElementById('siteDescriptionDisplay').textContent = state.siteSettings.description;
+      document.getElementById('addressDisplay').textContent = state.siteSettings.address;
+      document.getElementById('contactNoteDisplay').textContent = state.siteSettings.contactNote;
+      syncSettingsInputs();
+    }
+
+    function syncSettingsInputs() {
+      document.getElementById('inputAnnouncement').value = state.siteSettings.announcement;
+      document.getElementById('inputSiteDescription').value = state.siteSettings.description;
+      document.getElementById('inputAddress').value = state.siteSettings.address;
+      document.getElementById('inputContactNote').value = state.siteSettings.contactNote;
+    }
+
+    /**
+     * عرض الدروس للزوار والطلاب، مع أزرار التعديل والحذف للمشرف فقط
+     */
+    function renderLessons() {
+      lessonsLoader.classList.add('hidden');
+
+      const sorted = [...state.lessons].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const filtered = state.activeCategory === 'الكل'
+        ? sorted
+        : sorted.filter((lesson) => lesson.category === state.activeCategory);
+
+      if (filtered.length === 0) {
+        lessonsGrid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-beigeLight border border-borderWarm p-8 text-center text-espressoMuted font-bold">
+            لا توجد دروس منشورة في هذا القسم حالياً.
+          </div>
+        `;
+        return;
+      }
+
+      lessonsGrid.innerHTML = filtered.map((lesson) => `
+        <article class="rounded-2xl bg-beigeLight hover:bg-white border border-borderWarm p-6 transition flex flex-col justify-between gap-4 shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-beigeCard text-espresso border border-borderWarm">
+                  ${escapeHtml(lesson.category)}
+                </span>
+                <span class="text-xs font-bold text-espressoMuted">
+                  ${escapeHtml(lesson.grade || '')}
+                </span>
+              </div>
+
+              ${state.isAdmin ? `
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-action="edit"
+                    data-id="${escapeHtml(lesson.id)}"
+                    class="px-2.5 py-1 rounded-lg bg-beigeCard hover:bg-goldAccent hover:text-white text-espresso text-xs font-bold transition cursor-pointer"
+                  >
+                    تعديل
+                  </button>
+                  <button
+                    type="button"
+                    data-action="delete"
+                    data-id="${escapeHtml(lesson.id)}"
+                    class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-600 hover:text-white text-red-700 text-xs font-bold transition cursor-pointer"
+                  >
+                    حذف
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-amiri font-bold text-espresso leading-snug">
+              ${escapeHtml(lesson.title)}
+            </h3>
+
+            <p class="text-sm sm:text-base text-espressoMuted leading-relaxed">
+              ${escapeHtml(lesson.summary)}
+            </p>
+          </div>
+
+          ${lesson.link ? `
+            <div class="pt-2 border-t border-borderWarm/60">
+              <a
+                href="${escapeHtml(lesson.link)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-extrabold text-goldDark hover:text-espresso transition"
+              >
+                <span>فتح رابط الشرح / المذكرة</span>
+                <span>←</span>
+              </a>
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+    }
+
+    /**
+     * معالجة تسجيل دخول المشرف الحصري
+     */
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      if (!auth || !db) {
+        showLoginFeedback('خدمة الاتصال السحابي غير متوفرة حالياً.', true);
+        return;
+      }
+
+      const email = adminEmailInput.value.trim();
+      const password = adminPasswordInput.value;
+
+      if (!email || !password) {
+        showLoginFeedback('يرجى إدخال البريد الإلكتروني وكلمة المرور.', true);
+        return;
+      }
+
+      submitLoginBtn.disabled = true;
+      submitLoginBtn.textContent = 'جاري التحقق...';
+
+      try {
+        // التحقق مما إذا كان هناك مشرف مسجل مسبقاً للمنصة
+        const adminMetaRef = getPublicDocRef('site_meta', 'admin_config');
+        const adminMetaSnap = await getDoc(adminMetaRef);
+
+        if (!adminMetaSnap.exists()) {
+          // الإعداد الأولي: تسجيل هذا الحساب كمشرف وحيد للمنصة
+          let userCredential;
+          try {
+            userCredential = await createUserWithEmailAndPassword(auth, email, password);
+          } catch (createErr) {
+            if (createErr.code === 'auth/email-already-in-use') {
+              userCredential = await signInWithEmailAndPassword(auth, email, password);
+            } else {
+              throw createErr;
+            }
+          }
+
+          await setDoc(adminMetaRef, {
+            adminUid: userCredential.user.uid,
+            adminEmail: userCredential.user.email,
+            createdAt: Date.now()
+          });
+
+          showLoginFeedback('تم تعيينك كمشرف وحيد للمنصة بنجاح!', false);
+          setTimeout(() => closeLoginModal(), 500);
+        } else {
+          // يوجد مشرف مسجل بالفعل: السماح فقط لصاحب هذا البريد بالدخول
+          const registeredAdmin = adminMetaSnap.data();
+          if (
+            registeredAdmin.adminEmail &&
+            registeredAdmin.adminEmail.toLowerCase() !== email.toLowerCase()
+          ) {
+            showLoginFeedback('عذراً، هذا البريد ليس لديه صلاحية المشرف على هذه المنصة.', true);
+            submitLoginBtn.disabled = false;
+            submitLoginBtn.textContent = 'تسجيل الدخول كمشرف';
+            return;
+          }
+
+          await signInWithEmailAndPassword(auth, email, password);
+          showLoginFeedback('مرحباً بك أستاذنا الفاضل، تم تسجيل الدخول بنجاح.', false);
+          setTimeout(() => closeLoginModal(), 500);
+        }
+      } catch (error) {
+        console.error('خطأ في تسجيل دخول المشرف:', error);
+        let arabicError = 'تعذر تسجيل الدخول. تأكد من صحة البريد الإلكتروني وكلمة المرور.';
+        if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+          arabicError = 'كلمة المرور أو البريد الإلكتروني غير صحيح.';
+        } else if (error.code === 'auth/user-not-found') {
+          arabicError = 'حساب المشرف غير موجود.';
+        } else if (error.code === 'auth/weak-password') {
+          arabicError = 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.';
+        }
+        showLoginFeedback(arabicError, true);
+      } finally {
+        submitLoginBtn.disabled = false;
+        if (!state.adminConfig) {
+          submitLoginBtn.textContent = 'تعيين حساب المشرف والدخول';
+        } else {
+          submitLoginBtn.textContent = 'تسجيل الدخول كمشرف';
+        }
+      }
+    }
+
+    /**
+     * تسجيل خروج المشرف والعودة لوضع الزائر (مجهول للقراءة فقط)
+     */
+    async function handleAdminLogout() {
+      try {
+        await signOut(auth);
+        resetLessonForm();
+        await signInAnonymously(auth);
+      } catch (err) {
+        console.error('خطأ أثناء تسجيل الخروج:', err);
+      }
+    }
+
+    /**
+     * إضافة أو تحديث درس في Firestore
+     */
+    async function handleLessonSubmit(event) {
+      event.preventDefault();
+      if (!state.isAdmin || !state.currentUser) return;
+
+      const editingId = editingLessonIdInput.value.trim();
+      const title = document.getElementById('lessonTitle').value.trim();
+      const category = document.getElementById('lessonCategory').value;
+      const grade = document.getElementById('lessonGrade').value.trim();
+      const summary = document.getElementById('lessonSummary').value.trim();
+      const link = document.getElementById('lessonLink').value.trim();
+
+      if (!title || !summary) return;
+
+      saveLessonBtn.disabled = true;
+
+      try {
+        if (editingId) {
+          const lessonRef = getPublicDocRef('lessons', editingId);
+          await updateDoc(lessonRef, {
+            title,
+            category,
+            grade,
+            summary,
+            link,
+            updatedAt: Date.now()
+          });
+          showAdminToast('تم تعديل الدرس وحفظه للجميع بنجاح.');
+        } else {
+          const lessonsCol = getPublicCollectionRef('lessons');
+          await addDoc(lessonsCol, {
+            title,
+            category,
+            grade,
+            summary,
+            link,
+            createdAt: Date.now()
+          });
+          showAdminToast('تم نشر الدرس الجديد بنجاح وهو متاح الآن لجميع الطلاب.');
+        }
+
+        resetLessonForm();
+      } catch (err) {
+        console.error('خطأ في حفظ الدرس:', err);
+        showAdminToast('حدث خطأ أثناء حفظ الدرس، يرجى المحاولة مرة أخرى.', true);
+      } finally {
+        saveLessonBtn.disabled = false;
+      }
+    }
+
+    /**
+     * تعبئة نموذج التعديل عند ضغط المشرف على "تعديل"
+     */
+    function startEditLesson(lessonId) {
+      if (!state.isAdmin) return;
+      const target = state.lessons.find((l) => l.id === lessonId);
+      if (!target) return;
+
+      editingLessonIdInput.value = target.id;
+      document.getElementById('lessonTitle').value = target.title;
+      document.getElementById('lessonCategory').value = target.category;
+      document.getElementById('lessonGrade').value = target.grade || '';
+      document.getElementById('lessonSummary').value = target.summary;
+      document.getElementById('lessonLink').value = target.link || '';
+
+      lessonFormHeading.textContent = 'تعديل الدرس الحالي';
+      saveLessonBtn.textContent = 'حفظ التعديلات';
+      cancelEditLessonBtn.classList.remove('hidden');
+
+      adminPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetLessonForm() {
+      lessonForm.reset();
+      editingLessonIdInput.value = '';
+      lessonFormHeading.textContent = 'إضافة درس جديد للطلاب';
+      saveLessonBtn.textContent = 'نشر الدرس للجميع';
+      cancelEditLessonBtn.classList.add('hidden');
+    }
+
+    /**
+     * حذف درس من Firestore (بدون confirm() المتصفح)
+     */
+    async function handleDeleteLesson(lessonId) {
+      if (!state.isAdmin || !state.currentUser) return;
+      try {
+        await deleteDoc(getPublicDocRef('lessons', lessonId));
+        if (editingLessonIdInput.value === lessonId) {
+          resetLessonForm();
+        }
+        showAdminToast('تم حذف الدرس من المنصة.');
+      } catch (err) {
+        console.error('خطأ أثناء حذف الدرس:', err);
+        showAdminToast('تعذر حذف الدرس، حاول مرة أخرى.', true);
+      }
+    }
+
+    /**
+     * حفظ إعدادات المنصة والإعلانات والعنوان في Firestore
+     */
+    async function handleSettingsSubmit(event) {
+      event.preventDefault();
+      if (!state.isAdmin || !state.currentUser) return;
+
+      const updatedSettings = {
+        announcement: document.getElementById('inputAnnouncement').value.trim(),
+        description: document.getElementById('inputSiteDescription').value.trim(),
+        address: document.getElementById('inputAddress').value.trim(),
+        contactNote: document.getElementById('inputContactNote').value.trim(),
+        updatedAt: Date.now()
+      };
+
+      try {
+        await setDoc(getPublicDocRef('site_meta', 'settings'), updatedSettings);
+        showAdminToast('تم تحديث بيانات المنصة وشريط الإعلانات بنجاح.');
+      } catch (err) {
+        console.error('خطأ في حفظ إعدادات المنصة:', err);
+        showAdminToast('تعذر حفظ الإعدادات، يرجى المحاولة مرة أخرى.', true);
+      }
+    }
+
+    /**
+     * بدء الاستماع الفوري لقاعدة البيانات السحابية
+     */
+    function startRealtimeListeners() {
+      if (!db || !state.currentUser) return;
+
+      // 1. الاستماع لإعدادات المشرف المسجل
+      onSnapshot(
+        getPublicDocRef('site_meta', 'admin_config'),
+        (snap) => {
+          state.adminConfig = snap.exists() ? snap.data() : null;
+          evaluateAdminPermissions();
+        },
+        (error) => {
+          console.error('خطأ في قراءة إعدادات المشرف:', error);
+        }
+      );
+
+      // 2. الاستماع لإعدادات الموقع (الوصف، التنبيه، العنوان)
+      onSnapshot(
+        getPublicDocRef('site_meta', 'settings'),
+        (snap) => {
+          if (snap.exists()) {
+            state.siteSettings = { ...state.siteSettings, ...snap.data() };
+          }
+          renderSiteSettings();
+        },
+        (error) => {
+          console.error('خطأ في قراءة إعدادات الموقع:', error);
+        }
+      );
+
+      // 3. الاستماع لقائمة الدروس التعليمية
+      let seededOnce = false;
+      onSnapshot(
+        getPublicCollectionRef('lessons'),
+        async (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+
+          // إذا كانت القاعدة فارغة تماماً لأول مرة، نزرع الدروس التأسيسية النموذجية
+          if (items.length === 0 && !seededOnce && state.currentUser) {
+            seededOnce = true;
+            try {
+              const colRef = getPublicCollectionRef('lessons');
+              for (const seed of defaultSeedLessons) {
+                await addDoc(colRef, seed);
+              }
+            } catch (seedErr) {
+              console.error('خطأ في إضافة الدروس الأولية:', seedErr);
+            }
+            return;
+          }
+
+          state.lessons = items;
+          renderLessons();
+        },
+        (error) => {
+          console.error('خطأ في قراءة الدروس:', error);
+          lessonsLoader.textContent = 'تعذر تحميل الدروس حالياً.';
+        }
+      );
+    }
+
+    /**
+     * تهيئة Firebase والمصادقة عند تحميل الصفحة
+     */
+    async function initApp() {
+      if (!firebaseConfig) {
+        lessonsLoader.textContent = 'إعدادات السحابة غير مفعلة في هذه البيئة.';
+        return;
+      }
+
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        let listenersInitialized = false;
+
+        onAuthStateChanged(auth, (user) => {
+          state.currentUser = user;
+          if (user) {
+            evaluateAdminPermissions();
+            if (!listenersInitialized) {
+              listenersInitialized = true;
+              startRealtimeListeners();
+            }
+          }
+        });
+
+        // المصادقة الأولية للزائر للقراءة قبل أي استعلام Firestore (Rule 3)
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error('خطأ في تهيئة المنصة:', err);
+        lessonsLoader.textContent = 'حدث خطأ أثناء الاتصال بالمنصة.';
+      }
+    }
+
+    // ربط أحداث الواجهة
+    document.getElementById('openLoginBtn').addEventListener('click', openLoginModal);
+    closeLoginBtn.addEventListener('click', closeLoginModal);
+    loginForm.addEventListener('submit', handleAdminLogin);
+    logoutBtn.addEventListener('click', handleAdminLogout);
+    lessonForm.addEventListener('submit', handleLessonSubmit);
+    cancelEditLessonBtn.addEventListener('click', resetLessonForm);
+    siteSettingsForm.addEventListener('submit', handleSettingsSubmit);
+
+    // تفويض أحداث أزرار التعديل والحذف على بطاقات الدروس
+    lessonsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn || !state.isAdmin) return;
+      const action = btn.getAttribute('data-action');
+      const id = btn.getAttribute('data-id');
+      if (action === 'edit') startEditLesson(id);
+      if (action === 'delete') handleDeleteLesson(id);
+    });
+
+    // أحداث فلترة الفروع
+    categoryFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      state.activeCategory = btn.getAttribute('data-filter');
+
+      categoryFilters.querySelectorAll('.filter-btn').forEach((b) => {
+        const active = b.getAttribute('data-filter') === state.activeCategory;
+        b.className = active
+          ? 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-espresso text-beigeLight transition cursor-pointer'
+          : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-beigeLight hover:bg-beigeCard text-espresso border border-borderWarm transition cursor-pointer';
+      });
+
+      renderLessons();
+    });
+
+    // إغلاق نافذة تسجيل الدخول عند النقر بالخارج أو بزر Escape
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) closeLoginModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !loginModal.classList.contains('hidden')) {
+        closeLoginModal();
+      }
+    });
+
+    // بدء التشغيل
+    initApp();
+  </script>
+</body>
+</html>
